@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Final Grade Calculator</title>
+  <meta name="description" content="Work out what you need on your final exam, with weighted categories and point totals.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Final Grade Calculator</h1>
+      <p class="lede">Enter your grade categories, and it works out the score you need on the final to finish with the grade you want.</p>
+    </header>
+
+    <section class="card" aria-labelledby="cats-heading">
+      <div class="card-head">
+        <h2 id="cats-heading">Grade categories</h2>
+        <span id="weight-total" class="pill" aria-live="polite"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="cats">
+          <thead>
+            <tr>
+              <th scope="col">Category</th>
+              <th scope="col" class="num">Weight %</th>
+              <th scope="col" class="num">Points earned</th>
+              <th scope="col" class="num">Points graded</th>
+              <th scope="col" class="center" title="Which category the final exam counts toward">Final?</th>
+              <th scope="col"><span class="sr-only">Remove</span></th>
+            </tr>
+          </thead>
+          <tbody id="cat-rows"></tbody>
+        </table>
+      </div>
+      <div class="card-foot">
+        <button type="button" id="add-cat" class="btn">+ Add category</button>
+        <button type="button" id="reset" class="btn btn-quiet">Reset to example</button>
+      </div>
+      <p class="hint">"Points graded" counts only work that's been graded so far, not the final. If the final is its own category, put 0 / 0 for that row.</p>
+    </section>
+
+    <section class="card inputs" aria-label="Final exam and goal">
+      <label>
+        <span>Final exam is worth</span>
+        <span class="field"><input id="final-points" type="number" inputmode="decimal" min="0" step="any"> <span class="unit">points</span></span>
+      </label>
+      <label>
+        <span>Grade I want in the class</span>
+        <span class="field"><input id="target" type="number" inputmode="decimal" step="any"> <span class="unit">%</span></span>
+      </label>
+    </section>
+
+    <section class="card result" id="result" aria-live="polite"></section>
+
+    <footer>
+      <a href="https://github.com/richardszhu/gradecalc">Source on GitHub</a> · Everything runs in your browser and nothing is uploaded.
+    </footer>
+  </main>
+
+  <template id="row-template">
+    <tr>
+      <td data-label="Category"><input class="name" type="text" placeholder="e.g. Homework" aria-label="Category name"></td>
+      <td data-label="Weight %"><input class="weight" type="number" inputmode="decimal" min="0" max="100" step="any" aria-label="Weight percent"></td>
+      <td data-label="Points earned"><input class="earned" type="number" inputmode="decimal" min="0" step="any" aria-label="Points earned"></td>
+      <td data-label="Points graded"><input class="possible" type="number" inputmode="decimal" min="0" step="any" aria-label="Points graded so far"></td>
+      <td class="center final-cell" data-label="Final exam is in this category"><input class="has-final" type="radio" name="final-cat" aria-label="Final exam is in this category"></td>
+      <td class="center remove-cell"><button type="button" class="remove" aria-label="Remove category">×</button></td>
+    </tr>
+  </template>
+
+  <script src="src/grade.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
