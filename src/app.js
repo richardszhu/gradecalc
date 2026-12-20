@@ -193,6 +193,29 @@
     else renderResult(calculate(state.categories, state.finalPoints), state.target);
   }
 
+  // ---------- theme ----------
+
+  const THEME_KEY = "gradecalc:theme";
+  const themeBtn = document.getElementById("theme-toggle");
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const next = theme === "dark" ? "light" : "dark";
+    themeBtn.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+    themeBtn.setAttribute("aria-label", `Switch to ${next} mode`);
+  }
+
+  themeBtn.addEventListener("click", () => {
+    const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(theme);
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      /* not essential */
+    }
+  });
+  applyTheme(document.documentElement.dataset.theme || "dark");
+
   // ---------- wiring ----------
 
   document.addEventListener("input", update);
