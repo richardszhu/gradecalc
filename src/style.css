@@ -13,25 +13,24 @@
   --bad: #b42318;
   --bad-soft: #fdeceb;
   --radius: 12px;
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111418;
-    --card: #1a1e24;
-    --text: #e8ebef;
-    --muted: #9aa4b1;
-    --border: #2d333c;
-    --accent: #8ea4ff;
-    --accent-soft: #232b48;
-    --good: #5fd09a;
-    --good-soft: #173326;
-    --warn: #f0b955;
-    --warn-soft: #3a2c12;
-    --bad: #ff8a80;
-    --bad-soft: #3d1b19;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111418;
+  --card: #1a1e24;
+  --text: #e8ebef;
+  --muted: #9aa4b1;
+  --border: #2d333c;
+  --accent: #8ea4ff;
+  --accent-soft: #232b48;
+  --good: #5fd09a;
+  --good-soft: #173326;
+  --warn: #f0b955;
+  --warn-soft: #3a2c12;
+  --bad: #ff8a80;
+  --bad-soft: #3d1b19;
 }
 
 * { box-sizing: border-box; }
@@ -50,6 +49,7 @@ main {
   padding: 40px 20px 60px;
 }
 
+header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 header h1 { margin: 0 0 6px; font-size: 1.9rem; letter-spacing: -0.02em; }
 .lede { margin: 0 0 28px; color: var(--muted); }
 
@@ -138,6 +138,19 @@ input[type="radio"] { width: 18px; height: 18px; accent-color: var(--accent); cu
   cursor: pointer;
 }
 .btn:hover { filter: brightness(0.97); }
+.theme-toggle {
+  flex: none;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.theme-toggle:hover { color: var(--text); }
 .btn-quiet { background: transparent; color: var(--muted); }
 
 .remove {

@@ -6,13 +6,21 @@
   <title>Final Grade Calculator</title>
   <meta name="description" content="Work out what you need on your final exam, with weighted categories and point totals.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+  <script>
+    // Set the theme before first paint so the page doesn't flash. Dark by default.
+    try { document.documentElement.dataset.theme = localStorage.getItem("gradecalc:theme") || "dark"; }
+    catch { document.documentElement.dataset.theme = "dark"; }
+  </script>
   <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
   <main>
     <header>
-      <h1>Final Grade Calculator</h1>
-      <p class="lede">Enter your grade categories, and it works out the score you need on the final to finish with the grade you want.</p>
+      <div>
+        <h1>Final Grade Calculator</h1>
+        <p class="lede">Enter your grade categories, and it works out the score you need on the final to finish with the grade you want.</p>
+      </div>
+      <button type="button" id="theme-toggle" class="theme-toggle"></button>
     </header>
 
     <section class="card" aria-labelledby="cats-heading">
